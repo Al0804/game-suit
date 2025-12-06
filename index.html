@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batu Gunting Kertas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Intro Screen -->
+      <div id="introScreen" class="screen active">
+        <h1>Batu Gunting Kertas</h1>
+        <div class="instructions">
+          <h2>Instruksi Permainan</h2>
+          <p>
+            Selamat datang di permainan Batu Gunting Kertas. Berikut adalah
+            aturan permainan:
+          </p>
+          <ul>
+            <li>Batu mengalahkan Gunting</li>
+            <li>Gunting mengalahkan Kertas</li>
+            <li>Kertas mengalahkan Batu</li>
+          </ul>
+          <p>
+            <br />Kamu harus memenangkan 5 ronde dari 10 pertandingan untuk
+            menyelesaikan permainan dan mendapatkan pesan spesial.
+          </p>
+          <p>
+            Pilih salah satu dari tiga pilihan yang tersedia untuk bertanding
+            melawan komputer. Semoga berhasil.
+          </p>
+        </div>
+        <button class="btn" onclick="startGame()">Mulai Permainan</button>
+      </div>
+
+      <!-- Countdown Screen -->
+      <div id="countdownScreen" class="screen">
+        <h1>Bersiap-siap</h1>
+        <div class="countdown" id="countdown">3</div>
+      </div>
+
+      <!-- Game Screen -->
+      <div id="gameScreen" class="screen">
+        <h1>Batu Gunting Kertas</h1>
+        <div class="game-info">
+          <div class="score-box">
+            <span>Kamu</span>
+            <strong id="playerScore">0</strong>
+          </div>
+          <div class="score-box">
+            <span>Ronde</span>
+            <strong id="roundNumber">1/10</strong>
+          </div>
+          <div class="score-box">
+            <span>Komputer</span>
+            <strong id="computerScore">0</strong>
+          </div>
+        </div>
+
+        <div class="battle-arena">
+          <div class="player-side">
+            <h3>Kamu</h3>
+            <div class="choice-display" id="playerChoice">?</div>
+          </div>
+          <div class="vs">VS</div>
+          <div class="computer-side">
+            <h3>Komputer</h3>
+            <div class="choice-display" id="computerChoice">?</div>
+          </div>
+        </div>
+
+        <div class="result-text" id="resultText">Pilih langkahmu</div>
+
+        <div class="choices">
+          <button class="choice-btn" onclick="play('batu')" id="btnBatu">
+            🪨
+          </button>
+          <button class="choice-btn" onclick="play('gunting')" id="btnGunting">
+            ✂️
+          </button>
+          <button class="choice-btn" onclick="play('kertas')" id="btnKertas">
+            📄
+          </button>
+        </div>
+
+        <div class="progress-container">
+          <span>Progress: <span id="winsNeeded">5 kemenangan lagi</span></span>
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              id="progressFill"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Win Screen -->
+      <div id="winScreen" class="screen">
+        <h1>Selamat, Kamu Menang</h1>
+        <div class="letter-container">
+          <div class="envelope" id="envelope" onclick="openLetter()">
+            <span class="heart">❤️</span>
+          </div>
+          <button class="btn" id="openLetterBtn" onclick="openLetter()">
+            Klik untuk melihat pesan
+          </button>
+          <div class="letter-content" id="letterContent">
+            <div class="letter-header">Untuk Kelinciku</div>
+            <div class="letter-body">
+              Maaf untuk kesalahan yang ku lakukan kemarin sehingga membuatmu
+              jadi kesepian dan campur aduk emosinya. Maaf juga dalam setahun
+              ini juga belum bisa memenuhi ke Kalimantan. Mungkin ini kedengaran
+              sesuatu yang pasti bakal kamu remehkan, tapi tolong doakan aku
+              supaya aku bisa ada dana untuk segera cepat kesana. Aku nggak lupa
+              dengan apa yang udah ku janjikan, dan aku selalu berusaha untuk
+              mencoba menepati itu. Tapi aku minta maaf kalau selama ini tidak
+              terlihat sama kamu segala bentuk upayaku. Ya intinya itu aja.
+              Sekali lagi ku minta maaf dan cobalah buat perbanyak minum air
+              putih kamu.
+            </div>
+            <div class="letter-footer">Dari Aldo</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lose Screen -->
+      <div id="loseScreen" class="screen">
+        <h1>Permainan Selesai</h1>
+        <div class="lose-message">
+          <h2>Kamu Belum Berhasil</h2>
+          <p>
+            Jangan menyerah, coba lagi dan menangkan 5 ronde untuk mendapatkan
+            pesan spesial.
+          </p>
+          <button class="btn btn-retry" onclick="restartGame()">
+            Coba Lagi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
